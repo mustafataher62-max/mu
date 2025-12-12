@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Sahari Restaurant | مطعم الصحاري</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            dark: '#354000',
+                            light: '#f5ffc3'
+                        },
+                        secondary: {
+                            dark: '#393e25',
+                            light: '#f0f4d0'
+                        },
+                        bg: '#e1e6c3',
+                        error: '#de3730',
+                        neutral: {
+                            dark: '#3c3c36',
+                            light: '#fcf9f1'
+                        },
+                    },
+                    fontFamily: {
+                        'display': ['Cormorant Garamond', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'arabic': ['Cairo', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1542848032-132d72566276?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')",
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 10px rgba(245, 255, 195, 0.4)' },
+                            '50%': { boxShadow: '0 0 20px rgba(245, 255, 195, 0.8)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #fcf9f1; /* neutral-light */
+            --text-color: #3c3c36; /* neutral-dark */
+            --primary-color: #354000;
+            --accent-color: #f5ffc3;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'body', 'arabic', sans-serif;
+        }
+
+        /* Language-specific font application */
+        :lang(en) h1, :lang(en) h2, :lang(en) h3 { font-family: 'display', serif; }
+        :lang(en) p, :lang(en) span, :lang(en) a, :lang(en) button, :lang(en) div { font-family: 'body', sans-serif; }
+        
+        :lang(ar) { font-family: 'arabic', sans-serif; }
+        
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Adjust for sticky header height */
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .menu-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lang-switcher {
+            border: 1px solid rgba(245, 255, 195, 0.4);
+        }
+        .lang-switcher:hover {
+            background-color: rgba(245, 255, 195, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-neutral-light text-neutral-dark">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-primary-dark/80 backdrop-blur-md shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="text-3xl font-display text-primary-light" data-translate-key="restaurant_name">Al-Sahari</a>
+                
+                <div class="hidden md:flex items-center space-x-8 rtl:space-x-reverse">
+                    <a href="#home" class="nav-link text-primary-light hover:text-white" data-translate-key="nav_home">Home</a>
+                    <a href="#popular-food" class="nav-link text-primary-light hover:text-white" data-translate-key="nav_popular">Popular Dishes</a>
+                    <a href="#fast-food" class="nav-link text-primary-light hover:text-white" data-translate-key="nav_fast_food">Fast Food</a>
+                </div>
+
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                     <button id="lang-switcher" class="lang-switcher text-primary-light font-semibold py-2 px-4 rounded-full transition duration-300">
+                        <span class="lang-en-text">AR</span>
+                        <span class="lang-ar-text hidden">EN</span>
+                    </button>
+                    <button id="mobile-menu-button" class="md:hidden text-primary-light focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="#home" class="block nav-link text-primary-light hover:text-white py-2" data-translate-key="nav_home">Home</a>
+                <a href="#popular-food" class="block nav-link text-primary-light hover:text-white py-2" data-translate-key="nav_popular">Popular Dishes</a>
+                <a href="#fast-food" class="block nav-link text-primary-light hover:text-white py-2" data-translate-key="nav_fast_food">Fast Food</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="h-screen min-h-[600px] bg-hero-pattern bg-cover bg-center flex items-center justify-center">
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="relative z-10 text-center text-white p-4 animate-fade-in-up">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-display mb-4" data-translate-key="hero_title">Taste of the Oasis</h1>
+                <p class="text-lg md:text-2xl max-w-2xl mx-auto font-light" data-translate-key="hero_subtitle">Experience authentic flavors in a modern oasis. A culinary journey awaits you at Al-Sahari.</p>
+                <a href="#popular-food" class="mt-8 inline-block bg-primary-dark border border-primary-light text-primary-light py-3 px-8 rounded-full text-lg font-semibold hover:bg-primary-light hover:text-primary-dark transition-all duration-300 animate-pulse-glow" data-translate-key="hero_cta">View Our Menu</a>
+            </div>
+        </section>
+
+        <!-- Popular Food Section -->
+        <section id="popular-food" class="py-16 md:py-24 bg-neutral-light fade-in-section">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-primary-dark" data-translate-key="popular_title">Popular Dishes</h2>
+                    <p class="mt-2 text-lg text-neutral-dark/80" data-translate-key="popular_subtitle">Timeless recipes, cherished by all.</p>
+                </div>
+                
+                <div id="popular-food-content">
+                    <!-- Content will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Fast Food Section -->
+        <section id="fast-food" class="py-16 md:py-24 bg-secondary-light fade-in-section">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-primary-dark" data-translate-key="fast_food_title">Quick Bites & Fast Food</h2>
+                    <p class="mt-2 text-lg text-neutral-dark/80" data-translate-key="fast_food_subtitle">Deliciously fast, exceptionally fresh.</p>
+                </div>
+                
+                <div id="fast-food-content">
+                    <!-- Content will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-primary-dark py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-primary-light/70">
+            <p>&copy; 2024 Al-Sahari Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                restaurant_name: "Al-Sahari",
+                nav_home: "Home",
+                nav_popular: "Popular Dishes",
+                nav_fast_food: "Fast Food",
+                hero_title: "Taste of the Oasis",
+                hero_subtitle: "Experience authentic flavors in a modern oasis. A culinary journey awaits you at Al-Sahari.",
+                hero_cta: "View Our Menu",
+                popular_title: "Popular Dishes",
+                popular_subtitle: "Timeless recipes, cherished by all.",
+                fast_food_title: "Quick Bites & Fast Food",
+                fast_food_subtitle: "Deliciously fast, exceptionally fresh.",
+                // Popular Food
+                popular_section_title: "Main Dishes",
+                rice_title: "Rice",
+                rice_lamb: "with lamb",
+                rice_chicken: "with chicken",
+                couscous_title: "Couscous",
+                couscous_lamb: "with lamb",
+                couscous_chicken: "with chicken",
+                beans_title: "Beans",
+                beans_lamb: "with lamb",
+                beans_chicken: "with chicken",
+                pasta_title: "Pasta",
+                pasta_lamb: "with lamb",
+                pasta_chicken: "with chicken",
+                // Fast Food
+                fast_food_section_title: "Fast Food Items",
+                pizza_title: "Pizza",
+                pizza_margherita: "Margherita",
+                pizza_tuna: "Tuna",
+                pizza_mushroom: "Mushroom",
+                pizza_chicken: "Chicken",
+                pizza_alsahari: "Al-Sahari Special",
+                sandwiches_title: "Sandwiches",
+                sandwich_minced: "Minced Meat",
+                sandwich_liver: "Liver",
+                sandwich_qalaya: "Qalaya",
+                sandwich_hamburger: "Hamburger",
+                sandwich_fajita: "Fajita",
+            },
+            ar: {
+                restaurant_name: "الصحاري",
+                nav_home: "الرئيسية",
+                nav_popular: "الأطباق الرئيسية",
+                nav_fast_food: "وجبات سريعة",
+                hero_title: "مذاق الواحة",
+                hero_subtitle: "تذوق النكهات الأصيلة في واحة عصرية. رحلة طهي تنتظرك في مطعم الصحاري.",
+                hero_cta: "تصفح قائمة الطعام",
+                popular_title: "الأطباق الرئيسية",
+                popular_subtitle: "وصفات خالدة، يعشقها الجميع.",
+                fast_food_title: "الوجبات السريعة",
+                fast_food_subtitle: "سريعة التحضير، طازجة بشكل استثنائي.",
+                // Popular Food
+                popular_section_title: "أطباق رئيسية",
+                rice_title: "أرز",
+                rice_lamb: "باللحم",
+                rice_chicken: "بالدجاج",
+                couscous_title: "كسكس",
+                couscous_lamb: "باللحم",
+                couscous_chicken: "بالدجاج",
+                beans_title: "فول",
+                beans_lamb: "باللحم",
+                beans_chicken: "بالدجاج",
+                pasta_title: "معكرونة",
+                pasta_lamb: "باللحم",
+                pasta_chicken: "بالدجاج",
+                // Fast Food
+                fast_food_section_title: "وجبات سريعة",
+                pizza_title: "بيتزا",
+                pizza_margherita: "مارجريتا",
+                pizza_tuna: "تونة",
+                pizza_mushroom: "فطر",
+                pizza_chicken: "دجاج",
+                pizza_alsahari: "بيتزا الصحاري الخاصة",
+                sandwiches_title: "سندويتشات",
+                sandwich_minced: "لحم مفروم",
+                sandwich_liver: "كبدة",
+                sandwich_qalaya: "قلية",
+                sandwich_hamburger: "همبرغر",
+                sandwich_fajita: "فاهيتا",
+            }
+        };
+
+        const popularFoodData = [
+            {
+                title_en: "Rice", title_ar: "أرز", key: "rice_title",
+                items: [
+                    { name_en: "with lamb", name_ar: "باللحم", key: "rice_lamb", image: "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "with chicken", name_ar: "بالدجاج", key: "rice_chicken", image: "https://images.unsplash.com/photo-1599028242485-684d3394870f?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                ]
+            },
+            {
+                title_en: "Couscous", title_ar: "كسكس", key: "couscous_title",
+                items: [
+                    { name_en: "with lamb", name_ar: "باللحم", key: "couscous_lamb", image: "https://images.unsplash.com/photo-1532558664923-2f9909245459?q=80&w=2525&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "with chicken", name_ar: "بالدجاج", key: "couscous_chicken", image: "https://images.unsplash.com/photo-1604533423377-62e6504b2b2d?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                ]
+            },
+             {
+                title_en: "Beans", title_ar: "فول", key: "beans_title",
+                items: [
+                    { name_en: "with lamb", name_ar: "باللحم", key: "beans_lamb", image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "with chicken", name_ar: "بالدجاج", key: "beans_chicken", image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                ]
+            },
+            {
+                title_en: "Pasta", title_ar: "معكرونة", key: "pasta_title",
+                items: [
+                    { name_en: "with lamb", name_ar: "باللحم", key: "pasta_lamb", image: "https://images.unsplash.com/photo-1621996346565-e326b20f54dd?q=80&w=2680&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "with chicken", name_ar: "بالدجاج", key: "pasta_chicken", image: "https://images.unsplash.com/photo-1611270629569-8b357cb8a1a0?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                ]
+            }
+        ];
+
+        const fastFoodData = [
+            {
+                title_en: "Pizza", title_ar: "بيتزا", key: "pizza_title",
+                items: [
+                    { name_en: "Margherita", name_ar: "مارجريتا", key: "pizza_margherita", image: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Tuna", name_ar: "تونة", key: "pizza_tuna", image: "https://images.unsplash.com/photo-1605333219483-e52643a62886?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Mushroom", name_ar: "فطر", key: "pizza_mushroom", image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Chicken", name_ar: "دجاج", key: "pizza_chicken", image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Al-Sahari Special", name_ar: "الصحاري", key: "pizza_alsahari", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2581&auto=format&fit=crop&ixlib=rb-4.0.3" }
+                ]
+            },
+            {
+                title_en: "Sandwiches", title_ar: "سندويتشات", key: "sandwiches_title",
+                items: [
+                    { name_en: "Minced Meat", name_ar: "لحم مفروم", key: "sandwich_minced", image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Liver", name_ar: "كبدة", key: "sandwich_liver", image: "https://images.unsplash.com/photo-1606836591695-4d58a7343e08?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Qalaya", name_ar: "قلية", key: "sandwich_qalaya", image: "https://images.unsplash.com/photo-1625194657116-3a5c53da620c?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Hamburger", name_ar: "همبرغر", key: "sandwich_hamburger", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2598&auto=format&fit=crop&ixlib=rb-4.0.3" },
+                    { name_en: "Fajita", name_ar: "فاهيتا", key: "sandwich_fajita", image: "https://images.unsplash.com/photo-1640828386348-185d38b81342?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3" }
+                ]
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentLang = 'en';
+            const htmlEl = document.documentElement;
+            const langSwitcher = document.getElementById('lang-switcher');
+            const langEnText = document.querySelector('.lang-en-text');
+            const langArText = document.querySelector('.lang-ar-text');
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            function createMenuSection(category) {
+                const section = document.createElement('div');
+                section.className = 'mb-12';
+
+                const title = document.createElement('h3');
+                title.className = 'text-3xl font-semibold font-display text-secondary-dark mb-6 text-center md:text-start rtl:md:text-right';
+                title.setAttribute('data-translate-key', category.key);
+                title.textContent = category.title_en;
+                section.appendChild(title);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8';
+
+                category.items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'menu-card bg-white/50 rounded-lg shadow-md overflow-hidden backdrop-blur-xs border border-white/20';
+
+                    card.innerHTML = `
+                        <img src="${item.image}" alt="${item.name_en}" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h4 class="text-xl font-semibold text-neutral-dark" data-translate-key="${item.key}">${item.name_en}</h4>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(grid);
+                return section;
+            }
+
+            function renderMenus() {
+                const popularContainer = document.getElementById('popular-food-content');
+                const fastFoodContainer = document.getElementById('fast-food-content');
+                popularContainer.innerHTML = '';
+                fastFoodContainer.innerHTML = '';
+
+                popularFoodData.forEach(cat => popularContainer.appendChild(createMenuSection(cat)));
+                fastFoodData.forEach(cat => fastFoodContainer.appendChild(createMenuSection(cat)));
+            }
+            
+            function updateTextContent() {
+                const elements = document.querySelectorAll('[data-translate-key]');
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-translate-key');
+                    if (translations[currentLang][key]) {
+                        el.textContent = translations[currentLang][key];
+                    }
+                });
+            }
+
+            function setLanguage(lang) {
+                currentLang = lang;
+                if (lang === 'ar') {
+                    htmlEl.lang = 'ar';
+                    htmlEl.dir = 'rtl';
+                    langEnText.classList.add('hidden');
+                    langArText.classList.remove('hidden');
+                } else {
+                    htmlEl.lang = 'en';
+                    htmlEl.dir = 'ltr';
+                    langEnText.classList.remove('hidden');
+                    langArText.classList.add('hidden');
+                }
+                updateTextContent();
+            }
+
+            langSwitcher.addEventListener('click', () => {
+                setLanguage(currentLang === 'en' ? 'ar' : 'en');
+            });
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Initial setup
+            renderMenus();
+            setLanguage('en');
+
+            // Scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+
+             // Sticky header with background change on scroll
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-primary-dark/95', 'shadow-xl');
+                    header.classList.remove('bg-primary-dark/80');
+                } else {
+                    header.classList.remove('bg-primary-dark/95', 'shadow-xl');
+                    header.classList.add('bg-primary-dark/80');
+                }
+            });
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
